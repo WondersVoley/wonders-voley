@@ -46,10 +46,7 @@ export default function TeamCard({ team }) {
 
   // MÓVIL: VOLVER TOCANDO EL REVERSO
 
-  function handleBackTouch(event) {
-    if (event.pointerType !== "touch") return;
-
-    // No interferir con Maps ni con el botón.
+  function handleBackClick(event) {
     if (event.target.closest("a, button")) return;
 
     setIsFlipped(false);
@@ -124,7 +121,7 @@ export default function TeamCard({ team }) {
         <div
           className="team-card__face team-card__face--back"
           aria-hidden={!isFlipped}
-          onPointerUp={handleBackTouch}
+          onClick={handleBackClick}
         >
           <h3 className="team-card__back-title">
             {team.name}

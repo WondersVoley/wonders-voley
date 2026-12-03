@@ -584,74 +584,110 @@
 
 
 /* =========================================
-   CORRECCIÓN TARJETAS 3D - SAFARI / iOS
+   WONDERS - CORRECCIÓN DEFINITIVA DE GIRO
+   TARJETAS REVERSIBLES EN SAFARI / IOS
    ========================================= */
 
-/* Conservamos la perspectiva 3D */
+/* El contenedor ya NO gira.
+   Ahora giran las dos caras independientemente. */
 
 .team-card__inner {
-  -webkit-transform-style: preserve-3d;
-  transform-style: preserve-3d;
+  -webkit-transform: none;
+  transform: none;
+
+  -webkit-transform-style: flat;
+  transform-style: flat;
+
+  perspective: 1200px;
 }
 
-/* Evitar que Safari dibuje el reverso
-   de una cara que no debería verse */
+.team-card.is-flipped .team-card__inner {
+  -webkit-transform: none;
+  transform: none;
+}
+
+/* CONFIGURACIÓN DE LAS DOS CARAS */
 
 .team-card__face {
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+
+  transform-origin: center center;
+
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0s linear 0.325s,
+    visibility 0s linear 0.325s;
 }
 
-/* CARA FRONTAL */
+/* =========================================
+   CARA 1 - FOTOGRAFÍA
+   ========================================= */
 
 .team-card__face--front {
-  -webkit-transform: translateZ(1px);
-  transform: translateZ(1px);
+  -webkit-transform: rotateY(0deg);
+  transform: rotateY(0deg);
 
+  opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
-/* CARA TRASERA */
+/* =========================================
+   CARA 2 - INFORMACIÓN
+   ========================================= */
 
 .team-card__face--back {
-  -webkit-transform: rotateY(180deg) translateZ(1px);
-  transform: rotateY(180deg) translateZ(1px);
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
 
+  opacity: 0;
   visibility: hidden;
   pointer-events: none;
-
-  transition: visibility 0s linear 0.375s;
 }
 
-/* CUANDO LA TARJETA ESTÁ GIRADA */
+/* =========================================
+   TARJETA GIRADA
+   ========================================= */
 
-/* Ocultamos la cara frontal
-   al completar la mitad del giro */
+/* Ocultamos la fotografía */
 
 .team-card.is-flipped .team-card__face--front {
+  -webkit-transform: rotateY(-180deg);
+  transform: rotateY(-180deg);
+
+  opacity: 0;
   visibility: hidden;
   pointer-events: none;
-
-  transition: visibility 0s linear 0.375s;
 }
 
-/* Activamos la cara trasera */
+/* Mostramos la información */
 
 .team-card.is-flipped .team-card__face--back {
+  -webkit-transform: rotateY(0deg);
+  transform: rotateY(0deg);
+
+  opacity: 1;
   visibility: visible;
   pointer-events: auto;
-
-  transition: visibility 0s;
 }
 
-/* Al volver a la fotografía,
-   la cara frontal reaparece */
+/* =========================================
+   ADAPTACIÓN TÁCTIL
+   ========================================= */
 
-.team-card:not(.is-flipped) .team-card__face--front {
-  visibility: visible;
-  pointer-events: auto;
+/* Botón de regreso visible en móvil y tablet */
 
-  transition: visibility 0s;
+@media (pointer: coarse), (max-width: 1023px) {
+  .team-card__return {
+    display: block;
+  }
 }
 
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .team-card__face {
+    transition: none;
+  }
+}
