@@ -1,0 +1,162 @@
+
+/* =========================================
+   WONDERS - HERO PÁGINAS INTERIORES
+   ========================================= */
+
+.interior-hero {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  min-height: 430px;
+  background: #171717;
+  color: #FFFFFF;
+
+  overflow: hidden;
+}
+
+/* TEXTO */
+
+.interior-hero__content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding:
+    clamp(65px, 7vw, 110px)
+    clamp(30px, 7vw, 140px);
+}
+
+.interior-hero__eyebrow {
+  display: block;
+  margin-bottom: 20px;
+
+  color: #FF6054;
+
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.interior-hero h1 {
+  margin: 0 0 24px;
+
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(52px, 6vw, 100px);
+  font-weight: 800;
+  line-height: 0.98;
+  text-transform: uppercase;
+
+  text-shadow: 0 3px 15px rgba(0,0,0,0.35);
+}
+
+.interior-hero p {
+  max-width: 480px;
+  margin: 0;
+
+  color: #D7D7D7;
+
+  font-family: "Inter", sans-serif;
+  font-size: clamp(15px, 1.5vw, 19px);
+  line-height: 1.7;
+}
+
+/* FOTOGRAFÍA */
+
+.interior-hero__media {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.interior-hero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  position: absolute;
+  inset: 0;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* INTEGRACIÓN CON FONDO NEGRO */
+
+.interior-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    #171717 0%,
+    rgba(23,23,23,0.50) 18%,
+    rgba(23,23,23,0.04) 65%
+  );
+  pointer-events: none;
+}
+
+/* 4K */
+
+@media (min-width: 2560px) {
+  .interior-hero {
+    min-height: 580px;
+  }
+}
+
+/* TABLET VERTICAL Y MÓVIL */
+
+@media (max-width: 900px) {
+  .interior-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .interior-hero__content {
+    padding: 75px 40px;
+  }
+
+  .interior-hero__media {
+    min-height: 310px;
+  }
+
+  .interior-hero__media img {
+    position: absolute;
+  }
+
+  .interior-hero__media::after {
+    background: linear-gradient(
+      to bottom,
+      #171717 0%,
+      rgba(23,23,23,0.10) 45%,
+      transparent 100%
+    );
+  }
+}
+
+/* MÓVIL */
+
+@media (max-width: 599px) {
+  .interior-hero__content {
+    padding: 65px 26px 50px;
+  }
+
+  .interior-hero h1 {
+    font-size: clamp(50px, 11vw, 75px);
+  }
+
+  .interior-hero__eyebrow {
+    font-size: 14px;
+  }
+
+  .interior-hero__media {
+    min-height: 230px;
+  }
+}

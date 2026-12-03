@@ -1,0 +1,284 @@
+
+/* =========================================
+   WONDERS VOLEY - PÁGINA CLUB
+   ========================================= */
+
+.club-page {
+  --club-red: #D12A20;
+  --club-black: #171717;
+  --club-gray: #555555;
+}
+
+.club-section__container {
+  width: min(100% - 48px, 1250px);
+  margin: 0 auto;
+}
+
+/* =========================================
+   SECCIONES DE HISTORIA
+   ========================================= */
+
+.club-story,
+.club-espinho {
+  padding: clamp(75px, 8vw, 125px) 24px;
+}
+
+.club-story {
+  background: #FFFFFF;
+}
+
+.club-espinho {
+  background: #F5F5F3;
+}
+
+/* GRID */
+
+.club-story__grid,
+.club-espinho__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  align-items: center;
+  gap: clamp(40px, 6vw, 100px);
+}
+
+/* FOTOGRAFÍAS */
+
+.club-section__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  background: #E1E1E1;
+  overflow: hidden;
+
+  border-radius: 4px;
+}
+
+.club-section__image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: transform 0.65s ease;
+}
+
+@media (hover: hover) {
+  .club-section__image:hover img {
+    transform: scale(1.035);
+  }
+}
+
+/* CONTENIDO */
+
+.club-section__content {
+  min-width: 0;
+}
+
+.club-section__eyebrow {
+  display: block;
+  margin-bottom: 16px;
+
+  color: var(--club-red);
+
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+}
+
+.club-section__content h2,
+.club-values__heading h2 {
+  margin: 0 0 28px;
+
+  color: var(--club-black);
+
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(40px, 4.5vw, 64px);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.club-section__content p {
+  margin: 0 0 19px;
+
+  color: var(--club-gray);
+
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.club-section__content p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   NUESTROS VALORES
+   ========================================= */
+
+.club-values {
+  background: #FFFFFF;
+
+  padding: clamp(75px, 8vw, 125px) 24px;
+}
+
+.club-values__heading {
+  max-width: 650px;
+
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.club-values__heading p {
+  margin: 0;
+
+  color: var(--club-gray);
+
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* CUADRÍCULA */
+
+.club-values__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 25px;
+}
+
+/* VALOR */
+
+.club-value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 35px 20px;
+
+  text-align: center;
+  border-top: 3px solid var(--club-red);
+
+  background: #F8F8F8;
+  border-radius: 3px;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.club-value svg {
+  color: var(--club-red);
+  margin-bottom: 20px;
+}
+
+.club-value h3 {
+  margin: 0 0 12px;
+
+  color: var(--club-black);
+
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.club-value p {
+  margin: 0;
+
+  color: var(--club-gray);
+
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (hover: hover) {
+  .club-value:hover {
+    transform: translateY(-5px);
+    background: #F0F0F0;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - 4K
+   ========================================= */
+
+@media (min-width: 2560px) {
+  .club-section__container {
+    max-width: 1500px;
+  }
+
+  .club-section__content p {
+    font-size: 19px;
+  }
+}
+
+/* =========================================
+   TABLET VERTICAL
+   ========================================= */
+
+@media (max-width: 1023px) {
+  .club-story__grid,
+  .club-espinho__grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .club-section__content {
+    max-width: 750px;
+  }
+
+  .club-values__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   MÓVIL
+   ========================================= */
+
+@media (max-width: 599px) {
+  .club-story,
+  .club-espinho,
+  .club-values {
+    padding: 70px 20px;
+  }
+
+  .club-section__container {
+    width: 100%;
+  }
+
+  .club-section__content h2,
+  .club-values__heading h2 {
+    font-size: clamp(38px, 9vw, 50px);
+  }
+
+  .club-section__content p {
+    font-size: 15px;
+  }
+
+  .club-values__heading {
+    margin-bottom: 35px;
+  }
+
+  .club-values__grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .club-value {
+    padding: 30px 25px;
+  }
+}
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+  .club-value,
+  .club-section__image img {
+    transition: none;
+  }
+}
