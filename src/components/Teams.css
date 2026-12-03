@@ -581,3 +581,77 @@
     scroll-behavior: auto;
   }
 }
+
+
+/* =========================================
+   CORRECCIÓN TARJETAS 3D - SAFARI / iOS
+   ========================================= */
+
+/* Conservamos la perspectiva 3D */
+
+.team-card__inner {
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+
+/* Evitar que Safari dibuje el reverso
+   de una cara que no debería verse */
+
+.team-card__face {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* CARA FRONTAL */
+
+.team-card__face--front {
+  -webkit-transform: translateZ(1px);
+  transform: translateZ(1px);
+
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* CARA TRASERA */
+
+.team-card__face--back {
+  -webkit-transform: rotateY(180deg) translateZ(1px);
+  transform: rotateY(180deg) translateZ(1px);
+
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: visibility 0s linear 0.375s;
+}
+
+/* CUANDO LA TARJETA ESTÁ GIRADA */
+
+/* Ocultamos la cara frontal
+   al completar la mitad del giro */
+
+.team-card.is-flipped .team-card__face--front {
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: visibility 0s linear 0.375s;
+}
+
+/* Activamos la cara trasera */
+
+.team-card.is-flipped .team-card__face--back {
+  visibility: visible;
+  pointer-events: auto;
+
+  transition: visibility 0s;
+}
+
+/* Al volver a la fotografía,
+   la cara frontal reaparece */
+
+.team-card:not(.is-flipped) .team-card__face--front {
+  visibility: visible;
+  pointer-events: auto;
+
+  transition: visibility 0s;
+}
+

@@ -7,12 +7,13 @@ export default function TeamCard({ team }) {
   const frontRef = useRef(null);
   const mapsRef = useRef(null);
   const keyboardOpenRef = useRef(false);
+  const keyboardCloseRef = useRef(false);
 
   const mapsUrl =
     "https://www.google.com/maps/search/?api=1&query=" +
     encodeURIComponent(team.venue.address);
 
-  // GIRAR AUTOMÁTICAMENTE CON EL CURSOR
+  // ESCRITORIO: GIRO CON HOVER
 
   function handlePointerEnter(event) {
     if (
@@ -32,49 +33,60 @@ export default function TeamCard({ team }) {
     }
   }
 
-  // AL TOCAR EN MÓVIL O ACTIVAR CON TECLADO
+  // MÓVIL: ABRIR AL TOCAR
 
   function openCard(event) {
     keyboardOpenRef.current = event.detail === 0;
     setIsFlipped(true);
+
+    if (event.detail !== 0) {
+      frontRef.current?.blur();
+    }
   }
 
-  function closeCard() {
+  // MÓVIL: VOLVER TOCANDO EL REVERSO
+
+  function handleBackTouch(event) {
+    if (event.pointerType !== "touch") return;
+
+    // No interferir con Maps ni con el botón.
+    if (event.target.closest("a, button")) return;
+
     setIsFlipped(false);
   }
+
+  function closeCard(event) {
+    keyboardCloseRef.current = event.detail === 0;
+    setIsFlipped(false);
+  }
+
+  // ACCESIBILIDAD: TECLADO
 
   useEffect(() => {
     if (isFlipped && keyboardOpenRef.current) {
       mapsRef.current?.focus();
       keyboardOpenRef.current = false;
     }
+
+    if (!isFlipped && keyboardCloseRef.current) {
+      frontRef.current?.focus();
+      keyboardCloseRef.current = false;
+    }
   }, [isFlipped]);
 
   function handleKeyDown(event) {
     if (event.key === "Escape" && isFlipped) {
-      setIsFlipped(false);
-      frontRef.current?.focus();
-    }
-  }
-
-  function handleBlur(event) {
-    if (
-      !event.currentTarget.contains(event.relatedTarget) &&
-      !event.currentTarget.matches(":hover")
-    ) {
+      keyboardCloseRef.current = true;
       setIsFlipped(false);
     }
   }
 
   return (
     <article
-      className={`team-card ${
-        isFlipped ? "is-flipped" : ""
-      }`}
+      className={`team-card ${isFlipped ? "is-flipped" : ""}`}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
       onKeyDown={handleKeyDown}
-      onBlur={handleBlur}
     >
       <div className="team-card__inner">
 
@@ -112,6 +124,7 @@ export default function TeamCard({ team }) {
         <div
           className="team-card__face team-card__face--back"
           aria-hidden={!isFlipped}
+          onPointerUp={handleBackTouch}
         >
           <h3 className="team-card__back-title">
             {team.name}
@@ -119,14 +132,10 @@ export default function TeamCard({ team }) {
 
           <div className="team-card__details">
 
-            {/* INSTALACIÓN */}
-
             <div className="team-card__detail">
               <h4>Dónde entrenamos</h4>
 
-              <strong>
-                {team.venue.name}
-              </strong>
+              <strong>{team.venue.name}</strong>
 
               <span className="team-card__address">
                 {team.venue.address}
@@ -161,8 +170,6 @@ export default function TeamCard({ team }) {
 
             <div className="team-card__divider" />
 
-            {/* HORARIOS */}
-
             <div className="team-card__detail">
               <h4>Horarios</h4>
 
@@ -180,8 +187,6 @@ export default function TeamCard({ team }) {
             </div>
 
           </div>
-
-          {/* SOLO NECESARIO EN PANTALLAS TÁCTILES */}
 
           <button
             type="button"
